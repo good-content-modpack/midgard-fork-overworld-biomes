@@ -108,7 +108,7 @@
       "y": 90
     },
     "facing=south,half=bottom,shape=outer_left": {
-      "model": "midgard:block/maple_stairs_outer"
+      "model": "midgard:block/maple/maple_stairs_outer"
     },
     "facing=south,half=bottom,shape=outer_right": {
       "model": "midgard:block/maple/maple_stairs_outer",
@@ -151,7 +151,7 @@
       "y": 90
     },
     "facing=west,half=bottom,shape=inner_left": {
-      "model": "midgard:block/maple_stairs_inner",
+      "model": "midgard:block/maple/maple_stairs_inner",
       "uvlock": true,
       "y": 90
     },
