@@ -6,7 +6,7 @@ issueTrackerURL="https://github.com/SbeevYT/Midgard-0.2/issues"
 [[mods]]
 modId="midgard"
 version="1.3.1"
-displayName="Better Midgard"
+displayName="Midgard: Overworld Biomes"
 authors="Sbeev" #optional
 description='''A total biome overhaul'''
 
@@ -31,8 +31,8 @@ side="BOTH"
 [[mods]]
 modId="dtmidgard"
 version="1.3.1"
-displayName="Better Midgard • Dynamic Trees"
-description='''Native living forests for Better Midgard.'''
+displayName="Dynamic Trees for Midgard"
+description='''Native living forests for Midgard: Overworld Biomes.'''
 [[dependencies.dtmidgard]]
 modId="midgard"
 mandatory=true
