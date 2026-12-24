@@ -4632,7 +4632,7 @@
               }
             },
             {
-              "biome": "minecraft:mushroom_fields",
+              "biome": "minecraft:deep_ocean",
               "parameters": {
                 "continentalness": [
                   -1.2,
