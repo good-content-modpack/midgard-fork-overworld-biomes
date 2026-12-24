@@ -58,7 +58,7 @@ tasks.register('stageRuntimeJar', Copy) {
     dependsOn 'reobfJarJar'
     from layout.buildDirectory.file('reobfJarJar/output.jar')
     into layout.buildDirectory.dir('libs')
-    rename { "better-midgard-${version}.jar" }
+    rename { "midgard-fork-overworld-biomes-${version}.jar" }
 }
 assemble.dependsOn 'stageRuntimeJar'
 test {

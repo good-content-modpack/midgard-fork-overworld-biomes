@@ -2,7 +2,7 @@
 
 Downstream Forge 1.20.1 fork of [Midgard](https://github.com/SbeevYT/Midgard-Forge-1.20.1/tree/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4) by SbeevYT. Distributed under the upstream [MIT license](LICENSE). Keep the original notices, including for textures and structures. This tree is for **fresh worlds only**.
 
-Build with Java 17 and Python 3: `./gradlew verifyFull stageRuntimeJar`. The reobfuscated artifact is `build/libs/better-midgard-1.3.1.jar`. Requires Tectonic, Lithostitched, Dynamic Trees and Oh The Trees You'll Grow. The latter still places ornamental understory. Do not install upstream Midgard alongside this fork.
+Build with Java 17 and Python 3: `./gradlew verifyFull stageRuntimeJar`. The reobfuscated artifact is `build/libs/midgard-fork-overworld-biomes-1.3.1.jar`. Requires Tectonic, Lithostitched, Dynamic Trees and Oh The Trees You'll Grow. The latter still places ornamental understory. Do not install upstream Midgard alongside this fork.
 
 `src/main/resources` retains upstream references. `forest/generate.py` compiles the runtime data into `build/forests`. `forest/shapes.py` converts canopy wood to acyclic JoCode skeletons for DT radii 2–8. The DT engine inflates and hydrates them; these are not exact voxel reproductions. `forest/stands.json` controls biome density, chance and species weights. DT handles growth, seeds and felling. The eight new species share three living wood families in `dtmidgard`, separate from `midgard` decorative blocks. The pack supplies the associated Dynamic Trees: Seasonal Foliage profiles and client artwork.
 
