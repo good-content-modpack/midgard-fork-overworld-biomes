@@ -1,4 +1,4 @@
-# Midgard: Overworld Biomes
+# Midgard (fork): Overworld Biomes
 
 Downstream Forge 1.20.1 fork of [Midgard](https://github.com/SbeevYT/Midgard-Forge-1.20.1/tree/c1971e6ebb3d8436d8e2b5195c96acf2744fd7e4) by SbeevYT. Distributed under the upstream [MIT license](LICENSE). Keep the original notices, including for textures and structures. This tree is for **fresh worlds only**.
 
