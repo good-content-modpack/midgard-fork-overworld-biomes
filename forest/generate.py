@@ -1,6 +1,7 @@
 """Compile the upstream trees to DT data without editing the reference artwork."""
 import json
 import shutil
+import tempfile
 from pathlib import Path
 from land import land_ranges
 from shapes import library
@@ -213,8 +214,34 @@ def migrate_biomes():
 
 
 def generate():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    global OUT
+    target = OUT
+    target.parent.mkdir(parents=True, exist_ok=True)
+    owned = Path(tempfile.mkdtemp(prefix='.forests-stage-', dir=target.parent))
+    staged, prior = owned/'staged', owned/'prior'
+    promoted = False
+    try:
+        OUT = staged
+        try:
+            compile_into_output()
+        finally:
+            OUT = target
+        if target.exists():
+            target.rename(prior)
+        try:
+            staged.rename(target)
+            promoted = True
+        except BaseException:
+            if prior.exists():
+                prior.rename(target)
+            raise
+    finally:
+        # If even restoration failed, leave the previous-good directory for recovery.
+        if promoted or not prior.exists():
+            shutil.rmtree(owned)
+
+
+def compile_into_output():
     shutil.copytree(SOURCE,OUT)
     shutil.rmtree(OUT/'data/treeplacer')
     pack = OUT/'pack.mcmeta'

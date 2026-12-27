@@ -1,9 +1,14 @@
 """Check the actual resources going into the JAR, not only the source templates."""
 import math
+import sys
 import struct
 import unittest
 from generate import SOURCE, OUT, DT, SPECIES, TREES, ASSETS, read
 from shapes import STEP, ALPHABET, plus, skeleton, encode
+
+
+if sys.flags.optimize:
+    raise RuntimeError('forest contracts require Python without -O/PYTHONOPTIMIZE')
 
 
 def branches(code):

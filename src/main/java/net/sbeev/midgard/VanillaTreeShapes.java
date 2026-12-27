@@ -8,6 +8,7 @@ import com.ferreusveritas.dynamictrees.resources.Resources;
 import com.ferreusveritas.dynamictrees.resources.loader.JoCodeResourcePreparer;
 import com.ferreusveritas.dynamictrees.worldgen.JoCode;
 import com.ferreusveritas.dynamictrees.worldgen.JoCodeRegistry;
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -17,9 +18,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 /** DT rebuilds the registry on reload. Append to the winning tree pack instead of shadowing it. */
 final class VanillaTreeShapes extends AbstractResourceLoader<List<String>> {
+    private static final Pattern ROW = Pattern.compile("([2-8]):([A-Za-z0-9+/]+)");
+    private static final org.slf4j.Logger LOG = LogUtils.getLogger();
     private static final Set<String> SPECIES = Set.of("oak", "birch", "spruce", "cherry", "dark_oak", "acacia");
 
     private VanillaTreeShapes() {
@@ -42,16 +46,29 @@ final class VanillaTreeShapes extends AbstractResourceLoader<List<String>> {
 
     static void append(ResourceLocation id, List<String> lines, Function<String, JoCode> decode) {
         var seen = new HashMap<Integer, Set<String>>();
-        for (String line : lines) {
-            String[] parts = line.split(":", 2);
-            int radius = Integer.parseInt(parts[0]);
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index);
+            var row = ROW.matcher(line);
+            if (!row.matches()) {
+                LOG.warn("Skipping invalid Midgard shape supplement for {} on line {}", id, index + 1);
+                continue;
+            }
+            int radius = Integer.parseInt(row.group(1));
+            JoCode candidate;
+            String key;
+            try {
+                candidate = decode.apply(row.group(2)).setCareful(false);
+                key = rotationKey(candidate);
+            } catch (RuntimeException invalid) {
+                LOG.warn("Skipping unreadable Midgard shape supplement for {} on line {}", id, index + 1, invalid);
+                continue;
+            }
             var keys = seen.computeIfAbsent(radius, r -> {
                 var existing = new HashSet<String>();
                 for (var code : JoCodeRegistry.getCodes(id, r)) existing.add(rotationKey(code));
                 return existing;
             });
-            JoCode candidate = decode.apply(parts[1]).setCareful(false);
-            if (keys.add(rotationKey(candidate))) JoCodeRegistry.register(id, radius, candidate);
+            if (keys.add(key)) JoCodeRegistry.register(id, radius, candidate);
         }
     }
 

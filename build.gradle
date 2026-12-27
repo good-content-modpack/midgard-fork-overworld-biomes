@@ -50,6 +50,7 @@ jar {
 }
 tasks.jarJar.configure {
     archiveClassifier = ''
+    destinationDirectory = layout.buildDirectory.dir('intermediates/jarJar')
     from('LICENSE')
     manifest.attributes('MixinConfigs': 'midgard.mixins.json')
 }

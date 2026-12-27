@@ -77,9 +77,11 @@ public class Midgard {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            Sheets.addWoodType(ModWoodTypes.PINE);
-            Sheets.addWoodType(ModWoodTypes.ASPEN);
-            Sheets.addWoodType(ModWoodTypes.MAPLE);
+            event.enqueueWork(() -> {
+                Sheets.addWoodType(ModWoodTypes.PINE);
+                Sheets.addWoodType(ModWoodTypes.ASPEN);
+                Sheets.addWoodType(ModWoodTypes.MAPLE);
+            });
 
         }
     }

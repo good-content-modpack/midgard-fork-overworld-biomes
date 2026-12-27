@@ -55,6 +55,19 @@ class VanillaTreeShapesTest {
     }
 
     @Test
+    void malformedRowsAndDecoderFailuresLeaveStockAndLaterSupplementsIntact() {
+        var id = ResourceLocation.fromNamespaceAndPath("dynamictrees", "oak");
+        var stock = new JoCode("JJJK");
+        JoCodeRegistry.register(id, 3, stock);
+        VanillaTreeShapes.append(id, List.of("3:JJJK", "9:JJJJ", "3", "3:", "3:???", "3:JKJK", "3:JJJJ"), code -> {
+            if (code.equals("JKJK")) throw new IllegalArgumentException("bad optional template");
+            return new JoCode(code);
+        });
+        assertEquals(List.of("JJJK", "JJJJ"), JoCodeRegistry.getCodes(id,3).stream().map(JoCode::toString).toList());
+        assertSame(stock, JoCodeRegistry.getCodes(id,3).get(0));
+    }
+
+    @Test
     void rotationAndRepeatAreIgnoredOnlyInTheSameBucket() {
         var id = ResourceLocation.fromNamespaceAndPath("dynamictrees", "oak");
         var original = new JoCode("JJJK");
