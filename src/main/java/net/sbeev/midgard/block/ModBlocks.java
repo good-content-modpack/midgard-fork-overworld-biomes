@@ -2,9 +2,7 @@ package net.sbeev.midgard.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -13,9 +11,6 @@ import net.minecraft.world.level.block.grower.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.PlantType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -37,8 +32,8 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.ROOTED_DIRT)) {
                 @Override
                 public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos pos, Direction facing, IPlantable plantable) {
-                        PlantType plantType = plantable.getPlantType(level, pos.relative(facing.getOpposite()));
-                        return plantType == PlantType.PLAINS || plantType == PlantType.WATER;
+                    PlantType plantType = plantable.getPlantType(level, pos.relative(facing));
+                    return plantType == PlantType.PLAINS || plantType == PlantType.WATER;
                 }
             });
 
@@ -98,70 +93,17 @@ public class ModBlocks {
             });
 
     public static final RegistryObject<Block> LEAF_PILE = registerBlock("leaf_pile",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                    }
-
-            });
-
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> MAPLE_LEAF_PILE = registerBlock("maple_leaf_pile",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                }
-
-            });
-
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> AUTUMNAL_MAPLE_LEAF_PILE = registerBlock("autumnal_maple_leaf_pile",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                }
-
-            });
-
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> ASPEN_LEAF_PILE = registerBlock("aspen_leaf_pile",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                }
-
-            });
-
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> AUTUMNAL_ASPEN_LEAF_PILE = registerBlock("autumnal_aspen_leaf_pile",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                }
-
-            });
-
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> FALLEN_NEEDLES = registerBlock("fallen_needles",
-            () -> new SnowLayerBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_LEAVES)) {
-                @Override
-                public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {}
-
-                public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-                    return Shapes.empty();
-                }
-
-            });
+            () -> new LeafPileBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_LEAVES)));
 
     public static final RegistryObject<Block> OAK_TRUNK = registerBlock("oak_trunk",
             () -> new StrippedWallBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));

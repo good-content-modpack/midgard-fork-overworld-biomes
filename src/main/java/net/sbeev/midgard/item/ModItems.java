@@ -1,6 +1,7 @@
 package net.sbeev.midgard.item;
 
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -43,6 +44,16 @@ public class ModItems {
             () -> new BoatItem(false, ModBoatTypes.MAPLE, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> MAPLE_CHEST_BOAT = ITEMS.register("maple_chest_boat",
             () -> new BoatItem(true, ModBoatTypes.MAPLE, new Item.Properties().stacksTo(1)));
+
+    /** Called from common setup after the items have resolved. */
+    public static void registerBoatDispensers() {
+        DispenserBlock.registerBehavior(PINE_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.PINE, false));
+        DispenserBlock.registerBehavior(PINE_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.PINE, true));
+        DispenserBlock.registerBehavior(ASPEN_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.ASPEN, false));
+        DispenserBlock.registerBehavior(ASPEN_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.ASPEN, true));
+        DispenserBlock.registerBehavior(MAPLE_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.MAPLE, false));
+        DispenserBlock.registerBehavior(MAPLE_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ModBoatTypes.MAPLE, true));
+    }
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

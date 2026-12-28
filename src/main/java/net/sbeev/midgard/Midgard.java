@@ -58,6 +58,10 @@ public class Midgard {
             ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_DARK_OAK_SAPLING.get().asItem(), 0.3F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_OAK_SAPLING.get().asItem(), 0.3F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_SPRUCE_SAPLING.get().asItem(), 0.3F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_ACACIA_SAPLING.get().asItem(), 0.3F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_CHERRY_SAPLING.get().asItem(), 0.3F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.REALISTIC_JUNGLE_SAPLING.get().asItem(), 0.3F);
+            ModItems.registerBoatDispensers();
         });
     }
 

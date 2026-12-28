@@ -23,6 +23,7 @@ public class ModCreativeModTabs {
                         output.accept(ModBlocks.BEACH_GRASS.get());
                         output.accept(ModBlocks.GOLDEN_GRASS.get());
 
+                        output.accept(ModBlocks.CONIFER_TOPSOIL.get());
                         output.accept(ModBlocks.GOLDEN_SAND.get());
                         output.accept(ModBlocks.WARM_SAND.get());
 

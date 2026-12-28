@@ -11,17 +11,12 @@ public class BranchFenceBlock extends FenceBlock {
         super(pProperties);
     }
     @Override
-    public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return true;
-    }
-
-    @Override
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 5;
+        return state.getValue(WATERLOGGED) ? 0 : 5;
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 5;
+        return getFlammability(state, level, pos, direction);
     }
 }
